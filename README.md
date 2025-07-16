@@ -230,7 +230,7 @@ channel=11
 
 8) Configure captive portal and redirect
 
-```
+```sh
 rm -rf  /etc/nginx/sites-enabled/default
 
 cat <<"EOF">/etc/nginx/sites-enabled/all.conf
@@ -271,24 +271,25 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/ngi
 ```
 
 10)  Accept ELUA  
-Tip: press and hold enter untill you see Agree?
+Tip: press and hold enter until you see Agree?
 
 ```
 cd /opt/q3/quakejs-master
 node build/ioq3ded.js +set fs_game baseq3 +set dedicated 1 +exec server.cfg
 ```
-After accepting wait till server loads. You will se refrence to items and kills, Wxit using ctrl+c
+After accepting wait till server loads. You will see refrence to items and kills, Wxit using ctrl+c
 
 11) configure DHCP and DNS
-
+```sh
 cat <<"EOF">/etc/dnsmasq.conf
 dhcp-range=10.0.0.2,10.0.0.254,255.255.255.0,4h
 bind-interfaces
 address=/#/10.0.0.1
 EOF
+```
 
 12) Configure everythign to start on boot
-```
+```sh
 cat <<"EOF"> /etc/rc.local
 #!/bin/bash
 _IP=$(hostname -I) || true
