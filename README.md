@@ -177,6 +177,13 @@ seta bot_minplayers 4   // This fills the server with bots to satisfy the minimu
 EOF
 ```
 
+7a) On new rasbian bring back ifup
+
+```
+sudo apt update
+sudo apt install ifupdown
+```
+
 7) Configure Wifi
 
 Configure network insterface
