@@ -87,7 +87,14 @@ cd /opt/q3
 wget https://github.com/inolen/quakejs/archive/refs/heads/master.zip
 unzip master.zip
 cd quakejs-master
-npm install .
+## quake-files has been removed, so do a work around
+
+# Point dependency to the mirror over HTTPS
+npm pkg set dependencies.quakejs-files="git+https://github.com/Emupedia/emupedia-game-quakejs-files.git"
+# Clean + reinstall
+rm -rf node_modules package-lock.json
+
+npm install
 
 ```
 
@@ -141,8 +148,10 @@ chmod +x /opt/q3/quakejs-master/*.sh
 cd /opt/q3/quakejs-master
 mkdir assets
 cd assets
-wget http://content.quakejs.com/assets/857908472-linuxq3ademo-1.11-6.x86.gz.sh -O linuxq3ademo-1.11-6.x86.gz.sh
-wget http://content.quakejs.com/assets/296843703-linuxq3apoint-1.32b-3.x86.run -O linuxq3apoint-1.32b-3.x86.run
+#wget http://content.quakejs.com/assets/857908472-linuxq3ademo-1.11-6.x86.gz.sh -O linuxq3ademo-1.11-6.x86.gz.sh
+curl https://ftp.gwdg.de/pub/misc/ftp.idsoftware.com/idstuff/quake3/linux/linuxq3ademo-1.11-6.x86.gz.sh -o linuxq3ademo-1.11-6.x86.gz.sh
+# wget http://content.quakejs.com/assets/296843703-linuxq3apoint-1.32b-3.x86.run -O linuxq3apoint-1.32b-3.x86.run
+curl https://www.quaddicted.com/files/idgames/idstuff/quake3/linux/linuxq3apoint-1.32b-3.x86.run -o linuxq3apoint-1.32b-3.x86.run
 ```
 
 6) Configure game
@@ -275,7 +284,10 @@ Tip: press and hold enter until you see Agree?
 
 ```
 cd /opt/q3/quakejs-master
-node build/ioq3ded.js +set fs_game baseq3 +set dedicated 1 +exec server.cfg
+screen -dmS qcontent /opt/q3/quakejs-master/qcon.sh
+sleep 10
+node build/ioq3ded.js +set fs_game baseq3 +set dedicated 1 +exec server.cfg +set fs_cdn 10.0.0.1:9000
+#node build/ioq3ded.js +set fs_game baseq3 +set dedicated 1 +exec server.cfg
 ```
 After accepting wait till server loads. You will see refrence to items and kills, Wxit using ctrl+c
 
@@ -316,3 +328,4 @@ chmod +x /etc/rc.local
 `reboot`
 
 echo '{ "content": "content.quakejs.com" }' > bin/web.json
+echo '{ "content": "10.0.0.1:9000" }' > bin/web.json
